@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-container">
+
+    <h2>💳 Billing System</h2>
+
+    <!-- CUSTOMER -->
+    <div class="billing-header">
+
+        <input type="text" id="customerName" placeholder="Customer Name">
+
+    </div>
+
+    <!-- ITEM SEARCH -->
+    <div class="billing-controls">
+
+        <input list="itemsList" id="itemSearch" placeholder="Search Item..." onchange="fillPrice()">
+
+        <datalist id="itemsList">
+            {% for item in items %}
+            <option data-id="{{ item[0] }}" data-price="{{ item[2] }}" value="{{ item[1] }}"></option>
+            {% endfor %}
+        </datalist>
+
+        <input type="number" id="price" placeholder="Price" readonly>
+
+        <input type="number" id="qty" placeholder="Qty" oninput="calcTempTotal()">
+
+        <input type="text" id="tempTotal" placeholder="Subtotal" readonly>
+
+        <button onclick="addItem()">➕ Add</button>
+
+    </div>
+
+    <hr>
+
+    <!-- CART TABLE -->
+    <div class="table-wrapper">
+
+        <table class="modern-table">
+
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th>Subtotal</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="cartBody"></tbody>
+
+        </table>
+
+    </div>
+
+    <!-- TOTAL -->
+    <div class="billing-total">
+
+        <h3>💰 Total: Rs <span id="total">0</span></h3>
+
+        <button class="generate-btn" onclick="generateBill()">Generate Bill</button>
+
+    </div>
+
+</div>
+
+<script>
+
+let cart = [];
+
+function fillPrice() {
+    let input = document.getElementById("itemSearch").value;
+    let options = document.querySelectorAll("#itemsList option");
+
+    for (let opt of options) {
+        if (opt.value === input) {
+            document.getElementById("price").value = opt.dataset.price;
+            calcTempTotal();
+            return;
+        }
+    }
+
+    document.getElementById("price").value = "";
+}
+
+function calcTempTotal() {
+    let price = parseFloat(document.getElementById("price").value) || 0;
+    let qty = parseFloat(document.getElementById("qty").value) || 0;
+    document.getElementById("tempTotal").value = price * qty;
+}
+
+function addItem() {
+
+    let input = document.getElementById("itemSearch").value;
+    let price = parseFloat(document.getElementById("price").value);
+    let qty = parseFloat(document.getElementById("qty").value);
+
+    if (!input || !price || !qty || qty <= 0) {
+        alert("Fill all fields!");
+        return;
+    }
+
+    let options = document.querySelectorAll("#itemsList option");
+    let item_id = null;
+
+    for (let opt of options) {
+        if (opt.value === input) {
+            item_id = opt.dataset.id;
+            break;
+        }
+    }
+
+    if (!item_id) {
+        alert("Invalid item!");
+        return;
+    }
+
+    cart.push({
+        item_id,
+        item_name: input,
+        quantity: qty,
+        price: price,
+        subtotal: price * qty
+    });
+
+    updateCart();
+
+    document.getElementById("itemSearch").value = "";
+    document.getElementById("price").value = "";
+    document.getElementById("qty").value = "";
+    document.getElementById("tempTotal").value = "";
+}
+
+function updateCart() {
+
+    let body = document.getElementById("cartBody");
+    body.innerHTML = "";
+
+    let total = 0;
+
+    cart.forEach((item, index) => {
+
+        total += item.subtotal;
+
+        body.innerHTML += `
+        <tr>
+            <td>${item.item_name}</td>
+            <td>${item.quantity}</td>
+            <td>${item.price}</td>
+            <td>${item.subtotal}</td>
+            <td><button onclick="removeItem(${index})">Remove</button></td>
+        </tr>`;
+    });
+
+    document.getElementById("total").innerText = total;
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    updateCart();
+}
+
+function generateBill() {
+
+    let customerName = document.getElementById("customerName").value;
+
+    if (!customerName) {
+        alert("Enter customer name!");
+        return;
+    }
+
+    if (cart.length === 0) {
+        alert("Cart is empty!");
+        return;
+    }
+
+    fetch("/create_bill", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            items: cart,
+            customer_name: customerName
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        // ❌ ERROR SAFE
+        if (data.error) {
+            alert("❌ " + data.error);
+            return;
+        }
+
+        if (!data.sale_id) {
+            alert("❌ Something went wrong!");
+            return;
+        }
+
+        alert("✅ Bill Created Successfully");
+
+        window.location.href = "/print_bill/" + data.sale_id;
+    })
+    .catch(() => {
+        alert("Server error!");
+    });
+}
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <!-- HEADER -->
+    <h2 class="dash-title">👋 Welcome, {{ session['user'] }}</h2>
+
+    <!-- CARDS GRID -->
+    <div class="dashboard-grid">
+
+        <div class="dash-card">
+            <h3>📦 Total Items</h3>
+            <p>{{ total_items }}</p>
+        </div>
+
+        <div class="dash-card">
+            <h3>💰 Total Investment</h3>
+            <p>Rs {{ total_investment }}</p>
+        </div>
+
+        <div class="dash-card highlight-profit">
+            <h3>📈 Total Profit</h3>
+            <p>Rs {{ total_profit }}</p>
+        </div>
+
+        <div class="dash-card">
+            <h3>📊 Total Stock</h3>
+            <p>{{ total_stock }}</p>
+        </div>
+
+        <div class="dash-card alert-card">
+            <h3>⚠ Low Stock Items</h3>
+            <p>{{ low_stock }}</p>
+        </div>
+
+        <div class="dash-card">
+            <h3>🚚 Suppliers</h3>
+            <p>{{ total_suppliers }}</p>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

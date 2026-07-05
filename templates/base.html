@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Auto Parts Hub</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<!-- TOP HEADER -->
+<div class="top-header">
+    🛠 Auto Parts Hub Management System
+</div>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+    <h2>Menu</h2>
+    <ul>
+
+        {% if session.get('role') == 'admin' %}
+            <li><a href="{{ url_for('dashboard') }}">🏠 Dashboard</a></li>
+        {% endif %}
+
+        {% if session.get('role') == 'staff' %}
+            <li><a href="{{ url_for('staff_dashboard') }}">🏠 Dashboard</a></li>
+        {% endif %}
+
+         {% if session.get('role') == 'admin' %}
+            <li><a href="{{ url_for('add_part') }}">➕ Add Item</a></li>
+        {% endif %}
+        <li><a href="{{ url_for('view_parts') }}">📦 View Items</a></li>
+        <li><a href="{{ url_for('billing') }}">💳 Billing</a></li>
+        <li><a href="{{ url_for('reports') }}">📊 Reports</a></li>
+
+       
+
+        <li><a href="{{ url_for('logout') }}">🚪 Logout</a></li>
+
+    </ul>
+</nav>
+
+<!-- CONTENT -->
+<div class="main-content">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

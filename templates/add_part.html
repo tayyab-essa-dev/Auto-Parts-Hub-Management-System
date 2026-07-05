@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-page">
+
+    <div class="form-card">
+
+        <h2>➕ Add New Part</h2>
+
+        <form method="POST" class="modern-form">
+
+            <div class="form-group">
+                <label>Item Name</label>
+                <input type="text" name="item_name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Supplier</label>
+                <input type="text" name="supplier" required>
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input type="number" id="quantity" name="quantity" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Original Price</label>
+                    <input type="number" id="original_price" name="original_price" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Selling Price</label>
+                    <input type="number" id="selling_price" name="selling_price" required>
+                </div>
+
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label>Total Cost</label>
+                    <input type="number" id="total_original_price" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label>Profit</label>
+                    <input type="number" id="profit" readonly>
+                </div>
+
+            </div>
+
+            <button type="submit" class="submit-btn">💾 Add Part</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+function calculateValues() {
+    let qty = parseFloat(document.getElementById("quantity").value) || 0;
+    let op = parseFloat(document.getElementById("original_price").value) || 0;
+    let sp = parseFloat(document.getElementById("selling_price").value) || 0;
+
+    document.getElementById("total_original_price").value = qty * op;
+    document.getElementById("profit").value = (sp - op) * qty;
+}
+
+document.getElementById("quantity").addEventListener("input", calculateValues);
+document.getElementById("original_price").addEventListener("input", calculateValues);
+document.getElementById("selling_price").addEventListener("input", calculateValues);
+</script>
+
+{% endblock %}

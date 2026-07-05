@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="reports-container">
+
+    <h2>📊 Sales Reports</h2>
+
+    <!-- ✅ SINGLE FORM (FILTER + SEARCH) -->
+    <form method="GET" action="{{ url_for('reports') }}" class="filters">
+
+        <input type="date" name="start_date" value="{{ start_date }}">
+        <input type="date" name="end_date" value="{{ end_date }}">
+
+        <input type="text" name="search" value="{{ search }}" 
+               placeholder="Search Bill / Customer / Item">
+
+        <button class="btn primary">🔍 Apply</button>
+
+        <a href="{{ url_for('reports') }}" class="btn reset">Reset</a>
+
+        <!-- ❗ IMPORTANT: type="button" -->
+        <button type="button" onclick="window.print()" class="btn dark">🖨 Print</button>
+
+    </form>
+
+    <!-- TOTAL -->
+    <div class="total-box">
+        💰 Total Sales: Rs {{ total }}
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-wrapper" id="print-area">
+
+        <table class="reports-table">
+
+            <thead>
+                <tr>
+                    <th>Bill ID</th>
+                    <th>Item</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                    <th>Customer</th>
+                    <th>Seller</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for row in sales %}
+                <tr>
+                    <td>{{ row[0] }}</td>
+                    <td>{{ row[1] }}</td>
+                    <td>{{ row[2] }}</td>
+                    <td>{{ row[3] }}</td>
+                    <td>{{ row[4] }}</td>
+                    <td>{{ row[5] }}</td>
+                    <td>{{ row[6] }}</td>
+                    <td>{{ row[7] }}</td>
+                </tr>
+                {% endfor %}
+
+                {% if not sales %}
+                <tr>
+                    <td colspan="8" class="no-data">No records found</td>
+                </tr>
+                {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="pagination">
+
+        {% if page > 1 %}
+        <a href="{{ url_for('reports', page=page-1, start_date=start_date, end_date=end_date, search=search) }}">
+            ⬅ Prev
+        </a>
+        {% endif %}
+
+        <span>Page {{ page }}</span>
+
+        <a href="{{ url_for('reports', page=page+1, start_date=start_date, end_date=end_date, search=search) }}">
+            Next ➡
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+
+<style>
+body {
+    font-family: Arial;
+    padding: 30px;
+    color: #333;
+}
+
+.invoice-box {
+    max-width: 800px;
+    margin: auto;
+    border: 1px solid #ddd;
+    padding: 25px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    margin: 0;
+    color: #2c3e50;
+}
+
+.info {
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th {
+    background: #2c3e50;
+    color: white;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+.total {
+    text-align: right;
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.footer {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 12px;
+    color: #888;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="invoice-box">
+
+    <div class="header">
+        <h1>Auto Parts Hub</h1>
+        <p>Sales Invoice</p>
+    </div>
+
+    <div class="info">
+        <p><strong>Bill ID:</strong> {{ sale[0] }}</p>
+        <p><strong>Customer:</strong> {{ sale[3] }}</p>
+        <p><strong>Seller:</strong> {{ sale[4] }}</p>
+        <p><strong>Date:</strong> {{ sale[2] }}</p>
+    </div>
+
+    <table>
+        <tr>
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Subtotal</th>
+        </tr>
+
+        {% for item in items %}
+        <tr>
+            <td>{{ item[0] }}</td>
+            <td>{{ item[1] }}</td>
+            <td>{{ item[2] }}</td>
+            <td>{{ item[3] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div class="total">
+        Total: Rs {{ sale[1] }}
+    </div>
+
+    <div class="footer">
+        Thank you for your business ❤️
+    </div>
+
+</div>
+
+</body>
+</html>

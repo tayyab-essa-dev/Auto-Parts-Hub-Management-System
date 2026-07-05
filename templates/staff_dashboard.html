@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <!-- HEADER -->
+ <h2 class="dash-title">👋 Welcome, {{ session['user'] }}</h2>
+
+    <!-- CARDS -->
+    <div class="cards-grid">
+
+        <!-- Total Items -->
+        <div class="card blue">
+            <h3>Total Items</h3>
+            <p>{{ total_items }}</p>
+        </div>
+
+        <!-- Total Stock -->
+        <div class="card green">
+            <h3>Total Stock</h3>
+            <p>{{ total_stock }}</p>
+        </div>
+
+        <!-- Low Stock -->
+        <div class="card red">
+            <h3>Low Stock Items</h3>
+            <p>{{ low_stock }}</p>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
